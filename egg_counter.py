@@ -5,27 +5,13 @@ import sv_ttk
 
 root = tk.Tk()
 root.geometry('600x400')
-root.title("Timer with interface")
+root.title("Egg Timer")
 
 root.timer_running = False
 
-def on_spinbox_change():
-    spinbox.get()
-
-max_minutes = 60
-values_list = [f"{m:02}:{s:02}" for m in range(max_minutes + 1) for s in range(60)]
-spinbox = tk.Spinbox(
-    root,
-    values = tuple(values_list),
-    command=on_spinbox_change,
-)
-
-spinbox.config(cursor="hand2", bd=3, justify="center")
-spinbox.pack(padx=20, pady=20)
 
 # Get user input for time
 def handle_time():
-    time_str = spinbox.get()
     parts = time_str.split(":")
     minutes = int(parts[0])
     seconds = int(parts[1])
