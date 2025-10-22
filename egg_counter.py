@@ -9,9 +9,24 @@ root.title("Egg Timer")
 
 root.timer_running = False
 
+# Store radio button state
+selected_option = tk.StringVar(value="3:00")
+
+radio1 = ttk.Radiobutton(root, text="Soft-boiled", variable=selected_option, value="3:00")
+radio2 = ttk.Radiobutton(root, text="Medium-soft", variable=selected_option, value="5:00")
+radio3 = ttk.Radiobutton(root, text="Hard-boiled", variable=selected_option, value="10:00")
+
+radio1.pack(pady=5)
+radio2.pack(pady=5)
+radio3.pack(pady=5)
+
+def show_selected_option():
+    timer_label.config(text=selected_option.get())
 
 # Get user input for time
 def handle_time():
+    show_selected_option()
+    time_str = selected_option.get().strip()
     parts = time_str.split(":")
     minutes = int(parts[0])
     seconds = int(parts[1])
@@ -19,8 +34,8 @@ def handle_time():
     timer_label.config(text=time_str)
     return minutes, seconds
 
-time_button = ttk.Button(root, text='Submit', command=handle_time)
-time_button.pack()
+submit_button = ttk.Button(root, text='Submit', command=handle_time)
+submit_button.pack()
 
 # Starts the timer count on click
 def start_timer():
